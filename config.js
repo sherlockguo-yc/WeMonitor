@@ -80,6 +80,18 @@ module.exports = {
       health_type: 'tcp',
       health_target: '127.0.0.1:5176',
       enabled: true
+    },
+    {
+      // 家庭媒体服务（Docker 容器 jellyfin），不属于 CI/CD 部署体系，
+      // 只在健康检查里出现。它没有 Prometheus 指标端点，
+      // /health 虽然返回 200 但内容格式随版本变化，故健康检查走 tcp。
+      // 对外入口：jellyfin.sherlockguo.com → 隧道 → 127.0.0.1:8096
+      name: 'Jellyfin',
+      scrape_url: null,
+      scrape_interval: 30,
+      health_type: 'tcp',
+      health_target: '127.0.0.1:8096',
+      enabled: true
     }
   ]
 };
