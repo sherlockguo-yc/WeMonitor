@@ -119,8 +119,14 @@ app.use(session({
   saveUninitialized: false,
   // 每次请求重发 Set-Cookie，把 30 天有效期往后推；闲置超过 30 天才需要重登
   rolling: true,
+  // 服务在隧道/反代后面，Node 看到的是明文连接。必须让它读 X-Forwarded-Proto：
+  // 否则 secure Cookie 会被判定为「非安全连接」而直接不下发，表现为登录后立刻掉线。
+  proxy: true,
   cookie: {
     httpOnly: true,
+    // 'auto'：经 HTTPS 访问时下发 Secure，明文直连时不带 —— 后者带了浏览器会拒收。
+    secure: 'auto',
+    sameSite: 'lax',
     maxAge: 30 * 24 * 60 * 60 * 1000 // 30 天
   }
 }));
