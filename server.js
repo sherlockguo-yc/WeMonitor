@@ -107,7 +107,13 @@ app.use(express.urlencoded({ extended: false }));
 // 静态文件 — 生产环境用长缓存，CSS/JS 文件名不变时会走浏览器缓存
 app.use(express.static(path.join(__dirname, 'public'), {
   maxAge: '7d',
-  setHeaders: (res) => {
+  setHeaders: (res, filePath) => {
+    const base = path.basename(filePath);
+    // Service Worker 与 manifest 必须每次回源校验：被 7 天 immutable 缓存会导致更新无法生效
+    if (base === 'sw.js' || base === 'manifest.webmanifest') {
+      res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+      return;
+    }
     res.setHeader('Cache-Control', 'public, max-age=604800, immutable');
   }
 }));

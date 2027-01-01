@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WeMonitor · <%= isRegister ? '注册' : '登录' %></title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#3B82F6">
   <link rel="stylesheet" href="/css/style.css?v=<%= version %>">
 </head>
 <body class="login-body">
@@ -77,6 +80,7 @@
   </div>
 
   <script src="/js/lucide.min.js" defer></script>
+  <script src="/js/pwa.js?v=<%= version %>" defer></script>
   <script>
     if (typeof lucide !== 'undefined') lucide.createIcons();
   </script>
