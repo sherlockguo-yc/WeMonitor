@@ -18,7 +18,7 @@
 <body>
   <div class="app-layout">
     <!-- 侧栏 -->
-    <aside class="sidebar">
+    <aside class="sidebar" id="sidebar">
       <div class="sidebar-brand">
         <span class="brand-icon"><i data-lucide="activity" class="icon-md"></i></span>
         <span class="brand-text">WeMonitor</span>
@@ -119,13 +119,19 @@
         <span class="sidebar-version" title="<%= version %>"><%= deployedAt %></span>
       </div>
     </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true" onclick="closeSidebar()"></div>
 
     <!-- 主内容区 -->
     <main class="main-content">
       <header class="content-header">
-        <h1 class="page-title"><%= title %></h1>
+        <div class="header-left">
+          <button class="menu-toggle" type="button" aria-label="打开导航菜单" aria-controls="sidebar" aria-expanded="false" onclick="toggleSidebar()">
+            <i data-lucide="menu" class="icon-md"></i>
+          </button>
+          <h1 class="page-title"><%= title %></h1>
+        </div>
         <div class="header-actions">
-          <button class="btn btn-secondary btn-sm" onclick="refreshData()" title="刷新数据">
+          <button class="btn btn-secondary btn-sm" onclick="refreshData()" title="刷新数据" aria-label="刷新数据">
             <i data-lucide="refresh-cw" class="icon-sm"></i>
           </button>
         </div>
@@ -143,6 +149,25 @@
     function toggleNavGroup(el) {
       el.classList.toggle('expanded');
     }
+    function toggleSidebar(force) {
+      var open = typeof force === 'boolean' ? force : !document.body.classList.contains('sidebar-open');
+      document.body.classList.toggle('sidebar-open', open);
+      var btn = document.querySelector('.menu-toggle');
+      if (btn) btn.setAttribute('aria-expanded', String(open));
+    }
+    function closeSidebar() {
+      toggleSidebar(false);
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeSidebar();
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 768) closeSidebar();
+    });
+    window.addEventListener('pageshow', closeSidebar);
+    document.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('.sidebar a')) closeSidebar();
+    });
   </script>
   <script>
     if (typeof lucide !== 'undefined') lucide.createIcons();

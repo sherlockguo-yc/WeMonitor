@@ -607,16 +607,19 @@ export default function App() {
     <ErrorBoundary>
       <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
         {/* 工具栏 */}
-        <div style={{
-          display: 'flex', alignItems: 'center', gap: 12,
-          padding: '8px 16px', background: 'var(--bg-card, #fff)',
-          borderBottom: '1px solid var(--border, #e4e4e7)', fontSize: 14,
-        }}>
+        <div
+          className="topology-toolbar"
+          style={{
+            display: 'flex', alignItems: 'center', flexWrap: 'wrap', rowGap: 6, columnGap: 8,
+            padding: '8px 16px', background: 'var(--bg-card, #fff)',
+            borderBottom: '1px solid var(--border, #e4e4e7)', fontSize: 14,
+          }}
+        >
           <span style={{ fontWeight: 600 }}>网络拓扑</span>
-          <span style={{ color: 'var(--text-dim)', fontSize: 12 }}>
+          <span className="topology-toolbar-hint" style={{ color: 'var(--text-dim)', fontSize: 12 }}>
             {readOnly ? '悬停节点查看状态 · 点击「编辑」修改' : 'Shift+拖拽框选 · Ctrl+Z/Y 撤销重做 · Ctrl+S 保存 · 右键更多操作'}
           </span>
-          <div style={{ flex: 1 }} />
+          <div className="topology-toolbar-spacer" style={{ flex: 1 }} />
           <button onClick={load} style={btnStyle}>刷新</button>
           <button onClick={() => setShowVersions(true)} style={btnStyle}>版本历史</button>
           {!readOnly && (
@@ -689,6 +692,7 @@ export default function App() {
                 snapToGrid
                 snapGrid={[10, 10]}
                 panOnScroll={readOnly}
+                minZoom={0.25}
               >
                 {!readOnly && <Controls />}
                 <Background gap={20} size={1} color="var(--border-light, #e4e4e7)" />
@@ -780,7 +784,7 @@ const btnStyle = {
   padding: '4px 14px', borderRadius: 6,
   border: '1px solid var(--border, #d4d4d8)',
   background: 'var(--bg-card, #fff)', color: 'var(--text, #18181b)',
-  fontSize: 13, cursor: 'pointer', fontWeight: 500,
+  fontSize: 13, cursor: 'pointer', fontWeight: 500, whiteSpace: 'nowrap',
 };
 
 const ctxItem = {

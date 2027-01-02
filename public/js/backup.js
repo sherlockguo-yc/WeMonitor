@@ -46,19 +46,19 @@ async function loadBackupPage() {
         ? ' <span class="badge badge-offline">已停用</span>'
         : ' <span style="font-size:calc(var(--font-size)*0.85);color:var(--text-dim)">仅备份</span>');
     return '<tr>' +
-      '<td><strong>' + escapeHtml(s.name) + '</strong>' + stateBadge + '</td>' +
-      '<td><label class="toggle-switch" onclick="event.stopPropagation()">' +
+      '<td data-label="服务名"><strong>' + escapeHtml(s.name) + '</strong>' + stateBadge + '</td>' +
+      '<td data-label="备份状态"><label class="toggle-switch" onclick="event.stopPropagation()">' +
         '<input type="checkbox" ' + (s.backup_enabled ? 'checked' : '') +
         ' onchange="toggleBackup(\'' + escapeHtml(s.name) + '\', this.checked)">' +
         '<span class="toggle-track"></span></label>' +
         '<span style="margin-left:8px;font-size:calc(var(--font-size)*0.85);color:' +
         (s.backup_enabled ? 'var(--accent)' : 'var(--text-dim)') + '">' +
         (s.backup_enabled ? '已启用' : '未启用') + '</span></td>' +
-      '<td style="font-family:var(--font-mono);font-size:calc(var(--font-size)*0.82)">' +
+      '<td data-label="上次备份" style="font-family:var(--font-mono);font-size:calc(var(--font-size)*0.82)">' +
         (s.last_backup_at ? formatTime(s.last_backup_at) : '—') + '</td>' +
-      '<td style="font-family:var(--font-mono);font-size:calc(var(--font-size)*0.82)">' +
+      '<td data-label="大小" style="font-family:var(--font-mono);font-size:calc(var(--font-size)*0.82)">' +
         (s.last_backup_size ? formatSize(s.last_backup_size) : '—') + '</td>' +
-      '<td style="font-family:var(--font-mono);font-size:calc(var(--font-size)*0.82);color:var(--text-dim)">' +
+      '<td data-label="R2 路径" style="font-family:var(--font-mono);font-size:calc(var(--font-size)*0.82);color:var(--text-dim)">' +
         escapeHtml(s.r2_path) + '</td></tr>';
   }).join('');
 }

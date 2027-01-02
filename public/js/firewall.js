@@ -34,13 +34,13 @@ async function loadFirewall() {
       : '<span class="status-badge status-unhealthy">拒绝</span>';
     return `
       <tr>
-        <td>${r.number}</td>
-        <td><strong>${escapeHtml(String(r.port))}</strong></td>
-        <td>${escapeHtml((r.protocol || '').toUpperCase())}</td>
-        <td>${actionBadge}</td>
-        <td>${escapeHtml(r.from || 'Anywhere')}</td>
-        <td>${escapeHtml(r.comment || '')}</td>
-        <td>
+        <td data-label="编号">${r.number}</td>
+        <td data-label="端口"><strong>${escapeHtml(String(r.port))}</strong></td>
+        <td data-label="协议">${escapeHtml((r.protocol || '').toUpperCase())}</td>
+        <td data-label="动作">${actionBadge}</td>
+        <td data-label="来源">${escapeHtml(r.from || 'Anywhere')}</td>
+        <td data-label="备注">${escapeHtml(r.comment || '')}</td>
+        <td data-label="操作">
           <button class="btn btn-sm" onclick="editRule(${r.number})" title="编辑"><i data-lucide="pencil" class="icon-sm"></i></button>
           <button class="btn btn-danger btn-sm" onclick="deleteRule(${r.number})">删除</button>
         </td>

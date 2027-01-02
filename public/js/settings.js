@@ -13,19 +13,19 @@ async function loadSettings() {
 
   tbody.innerHTML = services.map(s => `
     <tr>
-      <td><strong>${escapeHtml(s.name)}</strong></td>
-      <td>${s.scrape_url ? '<span style="color: var(--accent);">Pull</span>' : '<span style="color: var(--text-dim);">Push</span>'}</td>
-      <td style="font-family: var(--font-mono); font-size: calc(var(--font-size) * 0.82);">
+      <td data-label="服务名"><strong>${escapeHtml(s.name)}</strong></td>
+      <td data-label="采集模式">${s.scrape_url ? '<span style="color: var(--accent);">Pull</span>' : '<span style="color: var(--text-dim);">Push</span>'}</td>
+      <td data-label="采集目标" style="font-family: var(--font-mono); font-size: calc(var(--font-size) * 0.82);">
         ${s.scrape_url ? escapeHtml(s.scrape_url) : (s.health_target ? escapeHtml(s.health_target) : '--')}
       </td>
-      <td>${s.scrape_interval}s</td>
-      <td>
+      <td data-label="采集间隔">${s.scrape_interval}s</td>
+      <td data-label="状态">
         <label class="toggle-switch" onclick="event.stopPropagation()">
           <input type="checkbox" ${s.enabled ? 'checked' : ''} onchange="toggleService(${s.id}, this.checked)">
           <span class="toggle-track"></span>
         </label>
       </td>
-      <td>
+      <td data-label="操作">
         <div style="display:flex; gap:6px;">
           <button class="btn btn-secondary btn-sm" onclick="editService(${s.id})" title="编辑">编辑</button>
           <button class="btn btn-danger btn-sm" onclick="deleteServiceConfirm(${s.id}, '${escapeHtml(s.name)}')" title="删除">删除</button>

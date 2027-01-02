@@ -37,17 +37,17 @@ async function loadCronJobs() {
     const lastRunHtml = renderLastRun(j.lastRun);
     return `
       <tr>
-        <td title="${escapeHtml(j.name)}"><strong>${name}</strong></td>
-        <td><code class="cron-expr" title="${schedule}">${schedule}</code></td>
-        <td title="${escapeHtml(j.command)}"><code class="cron-cmd">${cmdDisplay}</code></td>
-        <td>
+        <td data-label="名称" title="${escapeHtml(j.name)}"><strong>${name}</strong></td>
+        <td data-label="调度表达式"><code class="cron-expr" title="${schedule}">${schedule}</code></td>
+        <td data-label="命令" title="${escapeHtml(j.command)}"><code class="cron-cmd">${cmdDisplay}</code></td>
+        <td data-label="启用">
           <label class="toggle-switch" title="${j.enabled ? '已启用' : '已禁用'}">
             <input type="checkbox" ${checked} onchange="toggleJob('${j.id}')">
             <span class="toggle-track"></span>
           </label>
         </td>
-        <td>${lastRunHtml}</td>
-        <td>
+        <td data-label="上次运行">${lastRunHtml}</td>
+        <td data-label="操作">
           <button class="btn btn-sm" onclick="showHistory('${j.id}','${escapeHtml(j.name)}')" title="运行历史"><i data-lucide="history" class="icon-sm"></i></button>
           <button class="btn btn-sm" onclick="editJob('${j.id}')" title="编辑"><i data-lucide="pencil" class="icon-sm"></i></button>
           <button class="btn btn-danger btn-sm" onclick="deleteJob('${j.id}','${escapeHtml(j.name)}')">删除</button>

@@ -165,9 +165,11 @@ function createTimeChart(containerId, datasets, yAxisOpts = {}) {
     tt.className = 'u-tooltip';
   }
 
+  const narrowScreen = window.innerWidth <= 768;
+  const chartHeight = narrowScreen ? 200 : 260;
   const opts = {
     width: container.offsetWidth || 800,
-    height: 260,
+    height: chartHeight,
     cursor: {
       show: true,
       x: true,
@@ -265,6 +267,22 @@ function createTimeChart(containerId, datasets, yAxisOpts = {}) {
     return null;
   }
 }
+
+// 视口尺寸变化（横竖屏切换 / 旋转）时重算图表尺寸
+let _chartResizeTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(_chartResizeTimer);
+  _chartResizeTimer = setTimeout(() => {
+    const narrow = window.innerWidth <= 768;
+    const height = narrow ? 200 : 260;
+    for (const [id, plot] of Object.entries(_chartInstances)) {
+      const el = document.getElementById(id);
+      if (!el || !plot || typeof plot.setSize !== 'function') continue;
+      const width = el.offsetWidth;
+      if (width > 0) plot.setSize({ width, height });
+    }
+  }, 150);
+});
 
 // 创建 Chart.js 折线图（已弃用，保留空实现避免 ReferenceError）
 function createLineChart(canvasId, labels, datasets, yAxisUnit) {

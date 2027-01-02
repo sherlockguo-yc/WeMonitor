@@ -40,11 +40,11 @@ async function loadUsers(skipCache = false) {
 
     return `
       <tr>
-        <td><strong>${escapeHtml(u.username)}</strong></td>
-        <td>${roleBadge}</td>
-        <td>${statusBadge}</td>
-        <td>${formatDateTime(u.created_at)}</td>
-        <td>${actions}</td>
+        <td data-label="用户名"><strong>${escapeHtml(u.username)}</strong></td>
+        <td data-label="角色">${roleBadge}</td>
+        <td data-label="状态">${statusBadge}</td>
+        <td data-label="注册时间">${formatDateTime(u.created_at)}</td>
+        <td data-label="操作">${actions}</td>
       </tr>
     `;
   }).join('');
